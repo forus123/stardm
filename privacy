@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https:; upgrade-insecure-requests" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Политика конфиденциальности - GTA5DM</title>
+    <meta name="description" content="Политика конфиденциальности GTA5 DM: какие данные собираются и как используются на gta5dm.fun" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="yandex" content="index, follow" />
+    <meta name="author" content="GTA5 DM" />
+    <meta name="theme-color" content="#FF6A00" />
+    <meta name="application-name" content="GTA5 DM" />
+    <link rel="canonical" href="privacy" />
+    <link rel="alternate" hreflang="ru" href="privacy" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GTA5 DM" />
+    <meta property="og:title" content="Политика конфиденциальности - GTA5DM" />
+    <meta property="og:description" content="Политика конфиденциальности GTA5 DM: какие данные собираются и как используются на gta5dm.fun" />
+    <meta property="og:url" content="https://gta5dm.fun/privacy" />
+    <meta property="og:image" content="https://gta5dm.fun/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Политика конфиденциальности - GTA5DM" />
+    <meta name="twitter:description" content="Политика конфиденциальности GTA5 DM: какие данные собираются и как используются на gta5dm.fun" />
+    <meta name="twitter:image" content="https://gta5dm.fun/images/og-cover.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon/android-icon-192x192.png" />
+    <link rel="apple-touch-icon" href="favicon/android-icon-192x192.png" />
+    <link rel="preload" href="fonts/gotham-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/gotham-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/floripa-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style_b69ddbfd.css" />
+    <script src="js/guard_450b341f.js" defer></script>
+    <script src="js/progress_450b341f.js" defer></script>
+  </head>
+  <body>
+    <div class="fonts font-sans" style="font-family: var(--font-gotham)">
+      <div class="relative min-h-screen">
+        <nav
+          class="boundsXS:max-w-[122.14rem] select-none absolute left-1/2 top-[1.125rem] z-NAVBAR flex w-full -translate-x-1/2 flex-row flex-nowrap items-center justify-between px-6 boundsXS:top-[2.313rem] boundsXS:h-[3.813rem] boundsXS:items-center boundsXS:px-6 min-[1921px]:px-24"
+        >
+          <a
+            aria-label="Перейти на главную"
+            title="Перейти на главную"
+            class="relative mb-6 h-10 w-[7.5625rem] boundsXS:ml-0 boundsXS:mt-0 boundsXS:h-12 boundsXS:w-[9.063rem] boundsXS:pl-0 boundsXS:pt-0"
+            href="index.html/index.html"
+            ><img
+              alt="GTA5DM"
+              loading="eager"
+              decoding="async"
+              style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+              src="images/logo_89da5117.png"
+              width="241"
+              height="76"
+          /></a>
+          <ul
+            class="gta5dm-nav-main hidden flex-row flex-nowrap justify-center min-[700px]:flex"
+            data-gta5dm-nav-fixed="1"
+          >
+            <li class="xl:inline-flex items-center inline-flex">
+              <a
+                title="Перейти на главную"
+                aria-label="Перейти на главную"
+                class="text-[0.938rem] font-medium leading-none duration-300 ease-out hover:text-brightOrange xl:uppercase text-whiteTransparent px-6 py-4 xl:px-10 gta5dm-nav-link"
+                href="index.html/index.html"
+              >
+                Главная
+              </a>
+            </li>
+            <li class="inline-flex relative items-center">
+              <a
+                href="rules"
+                title="Правила"
+                aria-label="Правила"
+                class="gta5dm-nav-link text-[0.938rem] font-medium leading-none duration-300 ease-out hover:text-brightOrange xl:uppercase px-6 py-4 xl:px-10 text-whiteTransparent"
+              >
+                Правила
+              </a>
+            </li>
+            <li class="inline-flex relative items-center">
+              <a
+                href="https://forum.gta5dm.fun/"
+                title="Форум"
+                aria-label="Форум"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="gta5dm-nav-link text-[0.938rem] font-medium leading-none duration-300 ease-out hover:text-brightOrange xl:uppercase px-6 py-4 xl:px-10 text-whiteTransparent"
+              >
+                Форум
+              </a>
+            </li>
+          </ul>
+          <div class="flex w-[8.2%] flex-row items-center justify-end lg:pl-[1.625rem]">
+            <div class="gta5dm-nav-donate-wrap hidden lg:block">
+              <a
+                title="Перейти на страницу пополнения"
+                aria-label="Перейти на страницу пополнения"
+                class="border border-solid border-grayGrid px-[1.625rem] py-[0.8125rem] text-[0.94rem] font-medium uppercase text-brightOrange hover:bg-woodsmoke"
+                href="donate"
+              >
+                Пополнение
+              </a>
+            </div>
+          </div>
+        </nav>
+        <main class="w-full grow max-w-[122.14rem] mx-auto">
+          <div class="gta5dm-rules-root px-4 sm:px-6 boundsXS:px-6 min-[1921px]:px-24 pb-16">
+            <h1
+              class="w-full text-left font-secondary text-[1.75rem] uppercase leading-none md:text-[2.35rem] bounds:text-[2.75rem] mb-5"
+            >
+              Политика конфиденциальности
+            </h1>
+            <nav class="gta5dm-legal-toc" aria-label="Содержание">
+              <a href="#s-1">1. Общие положения</a><a href="#s-2">2. Сбор информации</a
+              ><a href="#s-3">3. Использование информации</a><a href="#s-4">4. Передача информации третьим лицам</a
+              ><a href="#s-5">5. Хранение и защита данных</a><a href="#s-6">6. Отказ от ответственности</a
+              ><a href="#s-7">7. Изменения в Политике</a><a href="#s-8">8. Оператор</a>
+            </nav>
+            <article class="gta5dm-legal">
+              <p class="gta5dm-legal-date">Редакция от 12.11.2026</p>
+              <p id="s-1"><strong>1. Общие положения</strong></p>
+              <p>
+                1.1. Настоящая Политика конфиденциальности (далее - «Политика») регулирует порядок обработки и защиты
+                информации, которую Пользователь передаёт при использовании сервиса GTA5DM (gta5dm.fun) (далее -
+                «Сервис»).
+              </p>
+              <p>
+                1.2. Используя Сервис, Пользователь подтверждает своё согласие с условиями Политики. Если Пользователь
+                не согласен с условиями - он обязан прекратить использование Сервиса.
+              </p>
+              <p id="s-2"><strong>2. Сбор информации</strong></p>
+              <p>2.1. Сервис может собирать следующие типы данных:</p>
+              <ul>
+                <li>идентификаторы аккаунта (логин, ID, никнейм и т.п.);</li>
+                <li>техническую информацию (IP-адрес, данные о браузере, устройстве и операционной системе);</li>
+                <li>историю взаимодействий с Сервисом.</li>
+              </ul>
+              <p>
+                2.2. Сервис не требует от Пользователя предоставления паспортных данных, документов, фотографий или
+                другой личной информации, кроме минимально необходимой для работы.
+              </p>
+              <p id="s-3"><strong>3. Использование информации</strong></p>
+              <p>3.1. Данные используются для:</p>
+              <ul>
+                <li>работы сервера, сайта и платежей;</li>
+                <li>поддержки и уведомлений;</li>
+                <li>банов, античита и разбора нарушений.</li>
+              </ul>
+              <p id="s-4"><strong>4. Передача информации третьим лицам</strong></p>
+              <p>4.1. Администрация не передаёт полученные данные третьим лицам, за исключением случаев:</p>
+              <ul>
+                <li>если это требуется по закону;</li>
+                <li>
+                  если это необходимо для исполнения обязательств перед Пользователем (например, при работе с платёжными
+                  системами);
+                </li>
+                <li>если Пользователь сам дал на это согласие.</li>
+              </ul>
+              <p id="s-5"><strong>5. Хранение и защита данных</strong></p>
+              <p>5.1. Данные хранятся в течение срока, необходимого для достижения целей обработки.</p>
+              <p>
+                5.2. Администрация принимает обычные меры защиты данных. Абсолютную безопасность передачи через интернет
+                никто не гарантирует.
+              </p>
+              <p id="s-6"><strong>6. Отказ от ответственности</strong></p>
+              <p>
+                6.1. Передача данных через интернет всегда связана с рисками.
+              </p>
+              <p>
+                6.2. Администрация не отвечает за утрату или раскрытие данных по вине третьих лиц или самого
+                Пользователя.
+              </p>
+              <p id="s-7"><strong>7. Изменения в Политике</strong></p>
+              <p>7.1. Администрация вправе изменять условия Политики без предварительного уведомления.</p>
+              <p>
+                7.2. Продолжение использования Сервиса после внесения изменений означает согласие Пользователя с новой
+                редакцией Политики.
+              </p>
+              <p id="s-8"><strong>8. Оператор</strong></p>
+              <p>8.1. Оператором информации пользователей является ТОО «ADALTA», БИН 260640038645.</p>
+              <p>8.2. Адрес оператора: Казахстан, г. Алматы, Алмалинский район, пр. Абая, д. 63, кв. 9.</p>
+              <p>
+                8.3. По вопросам обработки данных обращайтесь в поддержку через
+                <a href="https://discord.gg/5dm" target="_blank" rel="noopener noreferrer">Discord проекта</a>
+                или сайт
+                <a href="index.html/index.html">gta5dm.fun</a>.
+              </p>
+            </article>
+          </div>
+        </main>
+        <footer
+          class="mt-[6.25rem] select-none flex w-full flex-col items-center justify-center border-t border-solid border-grayGrid pt-6 sm:pt-[2.125rem] lg:px-6 lg:py-[2.125rem] bounds:mt-[19.375rem] boundsXS:px-6 boundsXS:pb-[4rem] boundsXS:pt-[2.313rem] min-[1921px]:px-24 gta5dm-footer"
+          data-gta5dm-footer="1"
+        >
+          <div
+            class="boundsXS:max-w-[122.14rem] flex w-full flex-col lg:flex-row lg:items-center lg:justify-between min-[2560px]:px-24"
+          >
+            <div
+              class="flex flex-col items-center justify-center px-4 sm:flex-row sm:justify-start sm:gap-[3.125rem] sm:px-6 lg:px-0"
+            >
+              <div class="mb-8 sm:mb-0">
+                <a aria-label="Перейти на главную" title="Перейти на главную" href="index.html/index.html">
+                  <svg class="icon h-[2.438rem] w-[7.375rem] text-grayText duration-300 ease-out hover:text-brightOrange sm:h-[2.813rem] sm:w-[8.500rem] boundsXS:h-[3.813rem] boundsXS:w-[11.500rem]" viewBox="0 0 184 61" focusable="false" aria-hidden="true"><use href="/images/sprite.svg?v=gta5dm18#footer-logo" xlink:href="/images/sprite.svg?v=gta5dm18#footer-logo"></use></svg>
+                </a>
+              </div>
+              <div class="flex w-full flex-col justify-between gap-6 sm:flex-row lg:flex-col">
+                <div
+                  class="gta5dm-footer-legal flex shrink-0 flex-col items-start gap-4 sm:gap-[0.938rem] lg:gap-[0.625rem]"
+                >
+                  <a
+                    href="privacy"
+                    aria-current="page"
+                    class="text-left text-xs leading-none text-brightOrange duration-300 ease-out"
+                    >Политика конфиденциальности</a
+                  ><a
+                    href="agreement"
+                    class="text-left text-xs leading-none text-grayText duration-300 ease-out hover:text-brightOrange"
+                    >Пользовательское соглашение</a
+                  >
+                  <p class="text-left text-xs text-grayText" style="margin: 0.35rem 0 0; line-height: 1.45">
+                    ТОО «ADALTA»<br />БИН 260640038645<br />Казахстан, г. Алматы, Алмалинский район, пр. Абая, д. 63,
+                    кв. 9
+                  </p>
+                  <p class="gta5dm-footer-disclaimer">GTA5DM.FUN is not approved, sponsored, or endorsed by Rockstar Games. All used trademarks are the property of their respective owners.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="js/main_450b341f.js" defer></script>
+  </body>
+</html>

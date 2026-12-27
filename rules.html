@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Правила сервера — Star DM</title>
+  <meta name="description" content="Правила DeathMatch-сервера Harmony (Star DM): запрещённое ПО, читы, чат, обман и наказания." />
+  <meta name="theme-color" content="#FF6A00" />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <style>
+    @font-face { font-family: Gotham; src: url(fonts/gotham-300.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+    @font-face { font-family: Gotham; src: url(fonts/gotham-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Gotham; src: url(fonts/gotham-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: Gotham; src: url(fonts/gotham-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: Gotham; src: url(fonts/gotham-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+    @font-face { font-family: Floripa; src: url(fonts/floripa-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+    :root {
+      --bg: #1d1d1e;
+      --panel: #232325;
+      --panel-2: #27272a;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-soft: rgba(255, 255, 255, 0.07);
+      --text: #f2f2f2;
+      --muted: #9a9a9d;
+      --orange: #ff6a00;
+      --orange-soft: rgba(255, 106, 0, 0.12);
+      --font-body: "Gotham", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-display: "Floripa", "Gotham", sans-serif;
+      --pad: clamp(16px, 4vw, 56px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--orange); color: #1a0c00; }
+
+    .wrap { width: min(1280px, 100% - 2 * var(--pad)); margin-inline: auto; }
+
+    /* ---------- header ---------- */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(29, 29, 30, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .top__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
+    .top__logo img { height: 38px; width: auto; }
+    .top__nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+    .top__link {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+      padding: 8px 0;
+      position: relative;
+    }
+    .top__link:hover { color: #fff; }
+    .top__link--active { color: #fff; }
+    .top__link--active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    /* ---------- hero ---------- */
+    .hero { padding: clamp(40px, 6vw, 80px) 0 clamp(24px, 3vw, 40px); position: relative; overflow: hidden; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: -10%; top: -60%;
+      width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+      background: radial-gradient(circle, rgba(255, 106, 0, 0.16), transparent 62%);
+      pointer-events: none;
+    }
+    .hero__eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange);
+    }
+    .hero__eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--orange); }
+    .hero h1 {
+      margin: 16px 0 18px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(42px, 7.4vw, 104px);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero__lead { max-width: 760px; color: #c9c9cc; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.7; }
+    .hero__lead b { color: #fff; font-weight: 500; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3vw, 36px); }
+    .chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #dcdcde;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .chip i { font-style: normal; font-family: var(--font-display); color: var(--orange); font-size: 16px; }
+    .chip:hover { border-color: var(--orange); background: var(--orange-soft); color: #fff; }
+
+    .search {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 22px;
+      max-width: 520px;
+      padding: 0 18px;
+      height: 54px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      transition: border-color 0.2s;
+    }
+    .search:focus-within { border-color: var(--orange); }
+    .search svg { width: 18px; height: 18px; flex: none; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; }
+    .search input {
+      flex: 1; min-width: 0;
+      height: 100%; border: 0; outline: 0; background: transparent;
+      color: #fff; font: inherit; font-size: 15px;
+    }
+    .search input::placeholder { color: var(--muted); }
+
+    /* ---------- chapter ---------- */
+    .chapter { padding: clamp(28px, 4vw, 56px) 0; border-top: 1px solid var(--line-soft); }
+    .chapter__head { display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(18px, 2.4vw, 30px); }
+    .chapter__num {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 0.9;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--orange);
+      letter-spacing: 0.02em;
+    }
+    .chapter__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: clamp(22px, 3vw, 34px);
+      letter-spacing: 0.03em;
+    }
+    .chapter__count { margin-left: auto; color: var(--muted); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+
+    .rules { display: grid; gap: 10px; }
+    .rule {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      border: 1px solid var(--line-soft);
+      background: var(--panel);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .rule:hover { border-color: rgba(255, 106, 0, 0.55); background: var(--panel-2); }
+    .rule__num {
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 20px 8px 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1;
+      color: var(--orange);
+      border-right: 1px solid var(--line-soft);
+      white-space: nowrap;
+    }
+    .rule__body { padding: 18px clamp(16px, 2vw, 26px) 20px; min-width: 0; }
+    .rule__title { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.55; color: #ededee; }
+    .rule__note { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .rule__note b { color: #cfcfd2; font-weight: 500; }
+    .rule__pen {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .rule__pen span {
+      flex: none;
+      padding: 4px 10px;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      color: var(--orange);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .rule__pen strong { color: #ffd0ad; font-weight: 500; }
+    .rule[hidden] { display: none; }
+    .empty { display: none; padding: 26px 0 8px; color: var(--muted); font-size: 15px; }
+    .empty.is-visible { display: block; }
+
+    /* ---------- footer ---------- */
+    .foot { margin-top: clamp(30px, 5vw, 70px); border-top: 1px solid var(--line-soft); padding: 26px 0 34px; }
+    .foot__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+    .foot img { height: 30px; width: auto; }
+    .foot__copy { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; }
+    .foot a.foot__dis { color: var(--muted); font-size: 12px; transition: color 0.2s; }
+    .foot a.foot__dis:hover { color: var(--orange); }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 8.6vw; }
+      .top__in { height: 64px; }
+      .top__logo img { height: 30px; }
+      .top__link { font-size: 12px; }
+      .rule { grid-template-columns: 1fr; }
+      .rule__num { justify-content: flex-start; padding: 14px 18px 0; border-right: 0; font-size: 20px; }
+      .rule__body { padding-top: 6px; }
+      .chapter__count { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="top__logo" href="index.html" aria-label="Star DM — на главную">
+        <img src="images/logo-star.svg" alt="Star DM" width="241" height="76" />
+      </a>
+      <nav class="top__nav" aria-label="Навигация">
+        <a class="top__link" href="index.html">Главная</a>
+        <a class="top__link top__link--active" href="rules.html" aria-current="page">Правила</a>
+        <a class="top__link" href="https://discord.gg/gCGw3VH2Ex" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="hero__eyebrow">Star DM · Сервер Harmony</span>
+        <h1>Правила <span>сервера</span></h1>
+        <p class="hero__lead">
+          Играешь на Harmony — значит, соблюдаешь эти правила. <b>Незнание правил не освобождает от ответственности</b>,
+          а наказание зависит от тяжести нарушения. Спорные ситуации рассматривает администрация.
+        </p>
+
+        <div class="chips" aria-label="Главы правил">
+          <a class="chip" href="#glava-1"><i>I</i> Общие</a>
+          <a class="chip" href="#glava-2"><i>II</i> Игровой процесс</a>
+          <a class="chip" href="#glava-3"><i>III</i> Мероприятия и чат</a>
+          <a class="chip" href="#glava-4"><i>IV</i> Экономика и аккаунт</a>
+        </div>
+
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input id="ruleSearch" type="search" placeholder="Поиск по правилам: чат, читы, тим…" autocomplete="off" aria-label="Поиск по правилам" />
+        </label>
+      </div>
+    </section>
+
+    <!-- ================= ГЛАВА I ================= -->
+    <section class="chapter" id="glava-1">
+      <div class="wrap">
+        <div class="chapter__head">
+          <span class="chapter__num" aria-hidden="true">I</span>
+          <h2 class="chapter__title">Глава I</h2>
+          <span class="chapter__count">9 правил</span>
+        </div>
+
+        <div class="rules">
+          <article class="rule" id="r1-1">
+            <div class="rule__num">1.1</div>
+            <div class="rule__body">
+              <p class="rule__title">Использование стороннего ПО (Aimbot, WallHack, макросы и т. д.)</p>
+              <div class="rule__pen"><span>Наказание</span><strong>30 дней бана</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r1-2">
+            <div class="rule__num">1.2</div>
+            <div class="rule__body">
+              <p class="rule__title">Уход от проверки на читы или выход из игры во время проверки.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>перманентный бан</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r1-3">
+            <div class="rule__num">1.3</div>
+            <div class="rule__body">
+              <p class="rule__title">Обход наказания — игра с твинк-аккаунта во время активного бана.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>перманентный бан всех аккаунтов</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r1-4">
+            <div class="rule__num">1.4</div>
+            <div class="rule__body">
+              <p class="rule__title">Угрозы расправой в реальной жизни и деанон.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>перманентный бан</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r1-5">
+            <div class="rule__num">1.5</div>
+            <div class="rule__body">
+              <p class="rule__title">Реклама сторонних проектов, серверов или Discord-каналов.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>перманентный бан</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r1-6">
+            <div class="rule__num">1.6</div>
+            <div class="rule__body">
+              <p class="rule__title">Упоминание или оскорбление родных.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут от 60 до 300 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r1-7">
+            <div class="rule__num">1.7</div>
+            <div class="rule__body">
+              <p class="rule__title">Обман администрации или подделка откатов/видеозаписей.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>бан от 7 до 30 дней</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r1-8">
+            <div class="rule__num">1.8</div>
+            <div class="rule__body">
+              <p class="rule__title">Разжигание межнациональной, расовой или религиозной розни.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>бан на 1 день или мут на 180 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r1-9">
+            <div class="rule__num">1.9</div>
+            <div class="rule__body">
+              <p class="rule__title">Буллинг и травля по реальным особенностям человека: голос, внешность и другое.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут от 30 до 120 минут</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ГЛАВА II ================= -->
+    <section class="chapter" id="glava-2">
+      <div class="wrap">
+        <div class="chapter__head">
+          <span class="chapter__num" aria-hidden="true">II</span>
+          <h2 class="chapter__title">Глава II</h2>
+          <span class="chapter__count">9 правил</span>
+        </div>
+
+        <div class="rules">
+          <article class="rule" id="r2-1">
+            <div class="rule__num">2.1</div>
+            <div class="rule__body">
+              <p class="rule__title">Оскорбление администрации или проекта.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут на 60 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r2-2">
+            <div class="rule__num">2.2</div>
+            <div class="rule__body">
+              <p class="rule__title">Злоупотребление репортом: оффтоп, спам и т. п.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут репорта на 60 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r2-3">
+            <div class="rule__num">2.3</div>
+            <div class="rule__body">
+              <p class="rule__title">Выдача себя за администратора.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>бан на 3 дня</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r2-4">
+            <div class="rule__num">2.4</div>
+            <div class="rule__body">
+              <p class="rule__title">Spawn Kill — убийство игрока на месте его появления.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>деморган на 15 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r2-5">
+            <div class="rule__num">2.5</div>
+            <div class="rule__body">
+              <p class="rule__title">Использование багов игры или текстур.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>кик или деморган на 15 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r2-6">
+            <div class="rule__num">2.6</div>
+            <div class="rule__body">
+              <p class="rule__title">Спам и флуд в чате.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут на 15 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r2-7">
+            <div class="rule__num">2.7</div>
+            <div class="rule__body">
+              <p class="rule__title">Уход в ЗЗ во время активного боя.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>деморган на 5 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r2-8">
+            <div class="rule__num">2.8</div>
+            <div class="rule__body">
+              <p class="rule__title">Порча экономики сервера.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>бан от 1 до 15 дней</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r2-9">
+            <div class="rule__num">2.9</div>
+            <div class="rule__body">
+              <p class="rule__title">Использование Soundpad или Clownfish.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут от 5 до 300 минут</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ГЛАВА III ================= -->
+    <section class="chapter" id="glava-3">
+      <div class="wrap">
+        <div class="chapter__head">
+          <span class="chapter__num" aria-hidden="true">III</span>
+          <h2 class="chapter__title">Глава III</h2>
+          <span class="chapter__count">10 правил</span>
+        </div>
+
+        <div class="rules">
+          <article class="rule" id="r3-0">
+            <div class="rule__num">3.0</div>
+            <div class="rule__body">
+              <p class="rule__title">Запрещается Team на мероприятии BATTLE ROYALE.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>деморган от 5 до 60 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-1">
+            <div class="rule__num">3.1</div>
+            <div class="rule__body">
+              <p class="rule__title">Неуважение к администрации.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>от мута на 30–120 минут до бана на 3–15 дней</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-2">
+            <div class="rule__num">3.2</div>
+            <div class="rule__body">
+              <p class="rule__title">Реклама промокода в голосовом или текстовом чате.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут от 30 до 300 минут, вплоть до снятия статуса Media</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-3">
+            <div class="rule__num">3.3</div>
+            <div class="rule__body">
+              <p class="rule__title">Реклама стороннего ПО.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>бан на 30 дней</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-4">
+            <div class="rule__num">3.4</div>
+            <div class="rule__body">
+              <p class="rule__title">Помеха проведению мероприятия.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>деморган от 5 до 30 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-5">
+            <div class="rule__num">3.5</div>
+            <div class="rule__body">
+              <p class="rule__title">Использование запрещённых слов.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут от 30 до 300 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-6">
+            <div class="rule__num">3.6</div>
+            <div class="rule__body">
+              <p class="rule__title">Обман игроков или администрации.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>бан от 3 до 30 дней</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-7">
+            <div class="rule__num">3.7</div>
+            <div class="rule__body">
+              <p class="rule__title">Злоупотребление уязвимостями сервера.</p>
+              <p class="rule__note"><b>Пояснение:</b> наказание применяется после того, как игрок уже получал наказание за багоюз, но продолжил нарушать данное правило.</p>
+              <p class="rule__note"><b>Исключение:</b> многочисленные нарушения правил сервера, включая багоюз.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>бан от 3 до 30 дней</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-8">
+            <div class="rule__num">3.8</div>
+            <div class="rule__body">
+              <p class="rule__title">Попрошайничество.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>мут от 5 до 30 минут</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r3-9">
+            <div class="rule__num">3.9</div>
+            <div class="rule__body">
+              <p class="rule__title">Запрещены любые виды «подкидов» — предложений обмена, покупки, продажи, игры в кости, а также создание помех игрокам во время проведения сделок, игр в кости по договорённости или иных задокументированных соглашений.</p>
+              <p class="rule__note"><b>Пояснение:</b> запрещено отправлять предложения о покупке бронежилетов/предметов, подкидывать свои ставки в игре в кости или совершать иные системные действия, направленные на обман, использование невнимательности игроков либо прерывание их игрового процесса.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>блокировка аккаунта на 30 дней + обнуление аккаунта либо перманентный бан — на усмотрение руководства</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ГЛАВА IV ================= -->
+    <section class="chapter" id="glava-4">
+      <div class="wrap">
+        <div class="chapter__head">
+          <span class="chapter__num" aria-hidden="true">IV</span>
+          <h2 class="chapter__title">Глава IV</h2>
+          <span class="chapter__count">4 правила</span>
+        </div>
+
+        <div class="rules">
+          <article class="rule" id="r4-0">
+            <div class="rule__num">4.0</div>
+            <div class="rule__body">
+              <p class="rule__title">Запрещено покрывательство игрока, у которого были нарушения правил сервера (1.1 / 1.3).</p>
+              <div class="rule__pen"><span>Наказание</span><strong>блокировка от 15 до 30 дней</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r4-1">
+            <div class="rule__num">4.1</div>
+            <div class="rule__body">
+              <p class="rule__title">Запрещено покупать / продавать игровую валюту, имущество, донат и прочее за реальные деньги.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>перманентная блокировка</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r4-2">
+            <div class="rule__num">4.2</div>
+            <div class="rule__body">
+              <p class="rule__title">Запрещено покупать / продавать квадраты гетто / ВЗП.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>блокировка того, кто отдал и принял деньги, на 3 дня + отстранение от ВЗП / каптов сроком от 7 до 14 дней</strong></div>
+            </div>
+          </article>
+
+          <article class="rule" id="r4-3">
+            <div class="rule__num">4.3</div>
+            <div class="rule__body">
+              <p class="rule__title">Использование урезанной версии Windows строго запрещено.</p>
+              <div class="rule__pen"><span>Наказание</span><strong>перманентный бан</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty" id="rulesEmpty">Ничего не найдено — попробуйте другой запрос.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a href="index.html" aria-label="Star DM — на главную"><img src="images/logo-star.svg" alt="Star DM" width="241" height="76" /></a>
+      <p class="foot__copy">© <span id="year">2026</span> Star DM. DeathMatch на RAGE.MP.</p>
+      <a class="foot__dis" href="https://discord.gg/gCGw3VH2Ex" target="_blank" rel="noopener noreferrer">Discord</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var input = document.getElementById("ruleSearch");
+      var rules = Array.prototype.slice.call(document.querySelectorAll(".rule"));
+      var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+      var empty = document.getElementById("rulesEmpty");
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      function apply() {
+        var q = (input.value || "").trim().toLowerCase();
+        var total = 0;
+        rules.forEach(function (r) {
+          var hit = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
+          r.hidden = !hit;
+          if (hit) total++;
+        });
+        chapters.forEach(function (ch) {
+          var visible = ch.querySelectorAll(".rule:not([hidden])").length;
+          ch.style.display = visible ? "" : "none";
+          var cnt = ch.querySelector(".chapter__count");
+          if (cnt && q) cnt.textContent = visible + " из " + ch.querySelectorAll(".rule").length;
+        });
+        if (empty) empty.classList.toggle("is-visible", total === 0);
+      }
+      if (input) input.addEventListener("input", apply);
+    })();
+  </script>
+</body>
+</html>
